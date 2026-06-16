@@ -1,0 +1,80 @@
+.container {
+  max-width: 100vh;
+  margin: auto;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  font-family: Arial, sans-serif;
+  border-radius: 10px;
+  background: linear-gradient( #999797, #e7e0e0) ;
+  padding: 10px;
+  gap: 10px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  border: 1px solid gray;
+  padding: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.input {
+  width: 600px;
+  padding: 10px;
+  margin-right: 10px;
+  border-radius: 8px;
+}
+
+.action-btn {
+  width: 100px;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3b82f6;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.edit-btn,
+.delete-btn {
+  width: 50px;
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+.edit-btn {
+  background-color: #3b82f6;
+}
+
+.edit-btn:hover {
+  background-color: #2563eb;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}
+
+@media (max-width: 768px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+}
