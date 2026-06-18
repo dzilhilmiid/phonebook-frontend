@@ -1,16 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
-import '/src/styles/home.css'
+import '/src/styles/home.css';
 
+import { useSelector, useDispatch } from "react-redux";
+import { setContacts } from "../features/contacts/contactSlice";
 
 function Home() {
-  const [contacts, setContacts] = useState([]);
+  const dispatch = useDispatch();
+
+  const contacts = useSelector(
+    (state) => state.contacts.contacts
+  );
+
+  const total = useSelector(
+    (state) => state.contacts.total
+  );
   const [keyword, setKeyword] = useState("");
   const [sort, setSort] = useState("asc");
 
   const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
 
   const totalPages = Math.max(
     1,
@@ -27,12 +36,13 @@ function Home() {
         `/phonebooks?keyword=${keyword}&sort=${sort}&page=${page}`
       );
 
-      setContacts(
-        response.data.phonebooks
-      );
-
-      setTotal(
-        response.data.total
+      dispatch(
+        setContacts({
+          contacts:
+            response.data.phonebooks,
+          total:
+            response.data.total,
+        })
       );
 
     } catch (error) {
